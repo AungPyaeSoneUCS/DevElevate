@@ -1,0 +1,18 @@
+{
+  "name": "develevate",
+  "private": true,
+  "version": "1.0.0",
+  "description": "DevElevate - Smart Learning & Career Hub",
+  "scripts": {
+    "dev": "npm run dev --prefix DevElevate/Client",
+    "build": "npm run build --prefix DevElevate/Client",
+    "preview": "npm run preview --prefix DevElevate/Client",
+    "lint": "npm run lint --prefix DevElevate/Client",
+    "install:client": "npm install --prefix DevElevate/Client",
+    "install:server": "npm install --prefix DevElevate/Server",
+    "install:all": "npm install --prefix DevElevate/Client && npm install --prefix DevElevate/Server",
+    "dev:client": "npm run dev --prefix DevElevate/Client",
+    "dev:server": "npm run dev --prefix DevElevate/Server",
+    "start:server": "npm run start --prefix DevElevate/Server"
+  }
+}
