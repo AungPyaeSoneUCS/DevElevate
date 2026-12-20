@@ -77,6 +77,17 @@ npm start
 
 Username or email both work. Set `ADMIN_USERNAME`, `ADMIN_PASSWORD` and `ADMIN_EMAIL` to change the seeded admin on startup. Members can change their own password under **Settings → Password**.
 
+### Can't sign in?
+
+The login API and SQLite seeding are working. If the login page looks stale, an old Vite service worker is serving cached files. DevElevate now unregisters leftover service workers and clears legacy caches on load. To reset manually:
+
+1. Open DevTools → **Application → Service Workers** → **Unregister**.
+2. Open DevTools → **Application → Clear storage** → **Clear site data**.
+3. Hard reload with `Ctrl+Shift+R` (Windows) or `Cmd+Shift+R` (macOS).
+4. Sign in with `AungPyaeSoneUCS` / `Admin@12345`.
+
+A `GET /sw.js 404` in the network tab came from that old worker; the cleanup removes it.
+
 ## How it fits together
 
 ### Project structure
