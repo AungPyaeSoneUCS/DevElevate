@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight, GraduationCap, Loader2 } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, GraduationCap, Loader2 } from "lucide-react";
 
 export default function AuthForm({
   mode,
@@ -18,8 +18,15 @@ export default function AuthForm({
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  function useDemo(username: string, demoPassword: string) {
+    setIdentifier(username);
+    setPassword(demoPassword);
+    setError("");
+  }
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -116,10 +123,23 @@ export default function AuthForm({
             )}
 
             <div>
-              <label className="label" htmlFor="password">Password</label>
+              <div className="flex items-center justify-between gap-3">
+                <label className="label" htmlFor="password">Password</label>
+                {isLogin && (
+                  <button
+                    type="button"
+                    className="mb-1.5 inline-flex items-center gap-1 text-xs font-medium text-brand-600 hover:text-brand-700"
+                    onClick={() => setShowPassword((visible) => !visible)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+                    {showPassword ? "Hide" : "Show"}
+                  </button>
+                )}
+              </div>
               <input
                 id="password"
-                type="password"
+                type={showPassword ? "text" : "password"}
                 className="input"
                 autoComplete={isLogin ? "current-password" : "new-password"}
                 placeholder="At least 8 characters"
@@ -157,8 +177,27 @@ export default function AuthForm({
         {isLogin && (
           <div className="mt-5 rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-4 text-xs leading-6 text-slate-500">
             <p className="font-semibold text-slate-700">Demo accounts</p>
-            <p>Admin — <code className="text-brand-700">AungPyaeSoneUCS</code> / <code>Admin@12345</code></p>
-            <p>Member — <code className="text-brand-700">demo</code> / <code>Demo@12345</code></p>
+            <p className="mb-1">Click <strong>Use</strong> to fill the exact credentials.</p>
+            <div className="flex items-center justify-between gap-3">
+              <p>Admin — <code className="text-brand-700">AungPyaeSoneUCS</code> / <code>Admin@12345</code></p>
+              <button
+                type="button"
+                className="btn-secondary px-2.5 py-1 text-xs"
+                onClick={() => useDemo("AungPyaeSoneUCS", "Admin@12345")}
+              >
+                Use
+              </button>
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <p>Member — <code className="text-brand-700">demo</code> / <code>Demo@12345</code></p>
+              <button
+                type="button"
+                className="btn-secondary px-2.5 py-1 text-xs"
+                onClick={() => useDemo("demo", "Demo@12345")}
+              >
+                Use
+              </button>
+            </div>
           </div>
         )}
 

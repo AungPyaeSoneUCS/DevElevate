@@ -77,7 +77,7 @@ Stop `npm run dev` before running `npm run build`. Both commands write to `.next
 | Admin | `AungPyaeSoneUCS` | `Admin@12345` | Full admin console access. |
 | Member | `demo` | `Demo@12345` | Explore the normal learner experience. |
 
-Username or email both work. Set `ADMIN_USERNAME`, `ADMIN_PASSWORD` and `ADMIN_EMAIL` to change the seeded admin on startup. Members can change their own password under **Settings → Password**.
+Username or email both work. Click **Use** beside a demo account on the login page to fill the exact credentials automatically. Set `ADMIN_USERNAME`, `ADMIN_PASSWORD` and `ADMIN_EMAIL` to change the seeded admin on a fresh database; an explicitly set `ADMIN_PASSWORD` also updates an existing admin on the next start. A password changed under **Settings → Password** is otherwise preserved across restarts.
 
 ### Can't sign in?
 
