@@ -1,18 +1,38 @@
 {
   "name": "develevate",
+  "version": "2.0.0",
   "private": true,
-  "version": "1.0.0",
-  "description": "DevElevate - Smart Learning & Career Hub",
+  "description": "DevElevate - a focused, SQLite-powered learning and career platform built with Next.js",
   "scripts": {
-    "dev": "npm run dev --prefix DevElevate/Client",
-    "build": "npm run build --prefix DevElevate/Client",
-    "preview": "npm run preview --prefix DevElevate/Client",
-    "lint": "npm run lint --prefix DevElevate/Client",
-    "install:client": "npm install --prefix DevElevate/Client",
-    "install:server": "npm install --prefix DevElevate/Server",
-    "install:all": "npm install --prefix DevElevate/Client && npm install --prefix DevElevate/Server",
-    "dev:client": "npm run dev --prefix DevElevate/Client",
-    "dev:server": "npm run dev --prefix DevElevate/Server",
-    "start:server": "npm run start --prefix DevElevate/Server"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.11.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.468.0",
+    "next": "15.5.31",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.5.35",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "overrides": {
+    "postcss": "^8.5.35"
   }
 }

@@ -1,14 +1,19 @@
 name: CI
 
-on: [push, pull_request]
+on:
+  push:
+    branches: [main, master]
+  pull_request:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: echo "Hello, CI!"
-      - name: Check workflows directory
-        run: |
-          echo "🔍 Checking workflow files..."
-          ls -la .github/workflows/ || echo "⚠️ No workflows directory found"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
