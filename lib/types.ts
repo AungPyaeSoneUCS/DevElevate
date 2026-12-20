@@ -55,6 +55,7 @@ export interface Question {
   options: string[];
   answer_index: number;
   explanation: string;
+  level: number;
 }
 
 export interface QuizAttempt {

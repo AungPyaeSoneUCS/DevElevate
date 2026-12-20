@@ -14,7 +14,7 @@ export default async function QuizzesPage() {
       <PageHeader
         eyebrow="Knowledge checks"
         title="Quizzes"
-        description="Short, focused quizzes with instant feedback and explanations."
+        description="100-question tracks split into 10 levels. Each run picks a fresh mix for that level."
       />
 
       <div className="grid gap-5 lg:grid-cols-3">
@@ -37,7 +37,7 @@ export default async function QuizzesPage() {
                 <p className="muted mt-1">{quiz.description}</p>
               </div>
               <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
-                <span className="text-xs text-slate-500">{quiz.questionCount} questions</span>
+                <span className="text-xs text-slate-500">{quiz.questionCount} questions ? 10 levels</span>
                 <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600">
                   Start <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>

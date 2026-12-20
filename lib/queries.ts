@@ -78,11 +78,20 @@ export function getQuizById(id: number): Quiz | null {
   );
 }
 
-export function getQuestions(quizId: number): Question[] {
-  const rows = db
-    .prepare("SELECT * FROM questions WHERE quiz_id = ? ORDER BY id ASC")
-    .all(quizId) as QuestionRow[];
+export function getQuestions(quizId: number, level?: number): Question[] {
+  const sql = level
+    ? "SELECT * FROM questions WHERE quiz_id = ? AND level = ? ORDER BY id ASC"
+    : "SELECT * FROM questions WHERE quiz_id = ? ORDER BY level ASC, id ASC";
+  const rows = (level ? db.prepare(sql).all(quizId, level) : db.prepare(sql).all(quizId)) as QuestionRow[];
   return rows.map(({ options_json, ...row }) => ({ ...row, options: JSON.parse(options_json) }));
+}
+
+export function getQuizLevels(quizId: number): { level: number; count: number }[] {
+  return db
+    .prepare(
+      "SELECT level, COUNT(*) AS count FROM questions WHERE quiz_id = ? GROUP BY level ORDER BY level ASC",
+    )
+    .all(quizId) as { level: number; count: number }[];
 }
 
 export function getAttempts(userId?: number, limit = 20): QuizAttempt[] {
