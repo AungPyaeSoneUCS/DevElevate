@@ -265,6 +265,36 @@ const quizzes = [
         answer_index: 1,
         explanation: "The Document Object Model represents a page as objects scripts can manipulate.",
       },
+      {
+        question: "Which HTML tag is most appropriate for a page's main navigation?",
+        options: ["<div>", "<nav>", "<section>", "<header>"],
+        answer_index: 1,
+        explanation: "<nav> conveys navigation landmarks to browsers and assistive technology.",
+      },
+      {
+        question: "Which CSS property changes text color?",
+        options: ["font-color", "text-color", "color", "background-color"],
+        answer_index: 2,
+        explanation: "The color property sets the foreground text color.",
+      },
+      {
+        question: "What does responsive design primarily solve?",
+        options: ["Database scaling", "Layouts adapting to different screen sizes", "Faster DNS lookup", "Server-side rendering"],
+        answer_index: 1,
+        explanation: "Responsive design makes interfaces usable across phones, tablets and desktops.",
+      },
+      {
+        question: "Which attribute provides alternative text for an image?",
+        options: ["title", "src", "alt", "label"],
+        answer_index: 2,
+        explanation: "The alt attribute describes the image for screen readers and when the image cannot load.",
+      },
+      {
+        question: "Which HTTP method is typically used to create a new resource?",
+        options: ["GET", "POST", "PUT", "DELETE"],
+        answer_index: 1,
+        explanation: "POST is commonly used to submit data that creates a new resource.",
+      },
     ],
   },
   {
@@ -303,6 +333,36 @@ const quizzes = [
         answer_index: 2,
         explanation: "This is a long-standing JavaScript quirk: typeof null returns \"object\".",
       },
+      {
+        question: "Which array method returns a new transformed array?",
+        options: ["forEach", "map", "push", "sort"],
+        answer_index: 1,
+        explanation: "map returns a new array by applying a function to each element.",
+      },
+      {
+        question: "What does event.preventDefault() do in a form submit handler?",
+        options: ["Stops JavaScript execution", "Prevents the browser's default form submission", "Deletes form fields", "Validates inputs automatically"],
+        answer_index: 1,
+        explanation: "It prevents the default browser action, such as a full-page form submission.",
+      },
+      {
+        question: "Which statement about closures is true?",
+        options: ["A closure cannot access outer variables", "A closure keeps access to its lexical scope", "Closures only work with classes", "Closures run only once"],
+        answer_index: 1,
+        explanation: "A closure can still read variables from the scope where it was created.",
+      },
+      {
+        question: "What is JSON.parse used for?",
+        options: ["Converting an object to a JSON string", "Converting a JSON string to a JavaScript value", "Validating HTML", "Fetching data from a server"],
+        answer_index: 1,
+        explanation: "JSON.parse reads JSON text and returns the corresponding JavaScript value.",
+      },
+      {
+        question: "Which value is falsy in JavaScript?",
+        options: ["\"0\"", "[]", "{}", "0"],
+        answer_index: 3,
+        explanation: "The number 0 is falsy; non-empty strings and objects are truthy.",
+      },
     ],
   },
   {
@@ -340,6 +400,36 @@ const quizzes = [
         options: ["To style pages", "To decouple producers from consumers", "To replace databases", "To compile code"],
         answer_index: 1,
         explanation: "Queues buffer work so services can process it independently and asynchronously.",
+      },
+      {
+        question: "What is a CDN best used for?",
+        options: ["Running SQL queries", "Serving static assets close to users", "Hashing passwords", "Managing git branches"],
+        answer_index: 1,
+        explanation: "A CDN caches content at edge locations to reduce latency and origin load.",
+      },
+      {
+        question: "What problem does database indexing primarily address?",
+        options: ["Slow lookups on queried columns", "Weak passwords", "Large CSS files", "Broken DNS records"],
+        answer_index: 0,
+        explanation: "Indexes help the database find matching rows without scanning the whole table.",
+      },
+      {
+        question: "Which statement describes eventual consistency?",
+        options: ["All reads are always immediately up to date", "Updates propagate over time and reads may be briefly stale", "Data is never replicated", "Transactions are impossible"],
+        answer_index: 1,
+        explanation: "Eventually consistent systems trade immediate freshness for availability or scale.",
+      },
+      {
+        question: "What is rate limiting used for?",
+        options: ["Increasing image resolution", "Controlling how many requests a client can make", "Sorting database rows", "Encrypting network traffic"],
+        answer_index: 1,
+        explanation: "Rate limiting protects services from abuse and accidental overload.",
+      },
+      {
+        question: "Why add health checks to a service?",
+        options: ["To improve font rendering", "To let orchestrators detect unhealthy instances", "To minify JavaScript", "To replace backups"],
+        answer_index: 1,
+        explanation: "Health checks help load balancers and orchestrators route traffic only to healthy instances.",
       },
     ],
   },
@@ -550,18 +640,33 @@ export function seedDatabase(db: Database.Database) {
       }
     }
 
-    if ((db.prepare("SELECT COUNT(*) AS count FROM quizzes").get() as { count: number }).count === 0) {
+    {
       const insertQuiz = db.prepare(
         "INSERT INTO quizzes (title, description, category, difficulty) VALUES (?, ?, ?, ?)",
+      );
+      const updateQuiz = db.prepare(
+        "UPDATE quizzes SET description = ?, category = ?, difficulty = ? WHERE id = ?",
       );
       const insertQuestion = db.prepare(
         "INSERT INTO questions (quiz_id, question, options_json, answer_index, explanation) VALUES (?, ?, ?, ?, ?)",
       );
+      const getQuiz = db.prepare("SELECT id FROM quizzes WHERE title = ?");
+      const getQuestions = db.prepare("SELECT question FROM questions WHERE quiz_id = ?");
       for (const quiz of quizzes) {
-        const result = insertQuiz.run(quiz.title, quiz.description, quiz.category, quiz.difficulty);
+        let row = getQuiz.get(quiz.title) as { id: number } | undefined;
+        if (!row) {
+          const result = insertQuiz.run(quiz.title, quiz.description, quiz.category, quiz.difficulty);
+          row = { id: Number(result.lastInsertRowid) };
+        } else {
+          updateQuiz.run(quiz.description, quiz.category, quiz.difficulty, row.id);
+        }
+        const existing = new Set(
+          (getQuestions.all(row.id) as { question: string }[]).map((q) => q.question),
+        );
         for (const question of quiz.questions) {
+          if (existing.has(question.question)) continue;
           insertQuestion.run(
-            result.lastInsertRowid,
+            row.id,
             question.question,
             JSON.stringify(question.options),
             question.answer_index,
