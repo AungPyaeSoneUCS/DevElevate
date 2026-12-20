@@ -68,6 +68,8 @@ npm run build
 npm start
 ```
 
+Stop `npm run dev` before running `npm run build`. Both commands write to `.next`; running them at the same time can corrupt the local build output and cause `MODULE_NOT_FOUND` or `500` errors until `.next` is removed and rebuilt.
+
 ## Sign in
 
 | Role | Username | Password | Use |
