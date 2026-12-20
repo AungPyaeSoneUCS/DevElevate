@@ -1,118 +1,51 @@
-# 🤝 **Contributor Covenant Code of Conduct – DevElevate**
+# Code of Conduct
 
-## 💡 Our Commitment
+DevElevate is a welcoming project for learners and builders at every stage. We want participation to be respectful, practical and free from harassment.
 
-We, the creators, maintainers, and contributors of **DevElevate**, are committed to fostering an inclusive, welcoming, and harassment-free environment for all individuals. Our community welcomes people of every background, regardless of:
+## Our commitment
 
-- Age
-- Body size
-- Visible or invisible disability
-- Ethnicity
-- Gender identity and expression
-- Sexual orientation
-- Level of experience
-- Education
-- Socioeconomic status
-- Nationality
-- Personal appearance
-- Race
-- Religion (or lack thereof)
-- Technical expertise
+We support an inclusive community regardless of age, background, disability, ethnicity, gender identity, experience, education, nationality, appearance, religion or technical level.
 
-We pledge to act in ways that contribute to a **positive, respectful, collaborative**, and **supportive community** experience for everyone.
+We expect everyone to:
 
----
+- Lead with empathy and patience.
+- Make room for different perspectives.
+- Give feedback that is specific, constructive and kind.
+- Own mistakes and fix them quickly.
+- Put the health of the community ahead of personal credit.
 
-## ✅ Our Standards
+## Unacceptable behaviour
 
-To help cultivate a thriving, supportive open-source environment, examples of **encouraged behavior** include:
+The following are not welcome in project spaces or official channels:
 
-- 🌟 Showing empathy, kindness, and patience in all interactions
-- 🧠 Respecting diverse perspectives, skills, and backgrounds
-- 📢 Providing thoughtful and constructive feedback
-- 🧩 Acknowledging your mistakes and learning from them
-- 🤝 Putting the community’s success before individual gain
+- Sexualised language or imagery.
+- Trolling, insults, or personal and political attacks.
+- Harassment in public or private.
+- Sharing someone else's private information without permission.
+- Discrimination or derogatory comments about any identity or background.
+- Sustained disruption of discussions or work.
 
-### ❌ Unacceptable Behavior Includes (but is not limited to):
+## Scope
 
-- Use of sexualized language or imagery
-- Trolling, insulting, or personal/political attacks
-- Harassment in public or private settings
-- Posting others’ personal information without permission
-- Persistent disruptive behavior
-- Discrimination or derogatory comments toward any identity or background
+This policy applies to the repository, issues, pull requests, discussions, official social channels and any public space where someone represents DevElevate.
 
----
+## Reporting
 
-## 🛡️ Enforcement Responsibilities
+Report problems privately to [aungpyaesone.ucsm@gmail.com](mailto:aungpyaesone.ucsm@gmail.com). Include what happened, where it happened and any relevant context. Reports are handled confidentially and reviewed promptly.
 
-Project maintainers and team leads of **DevElevate** are responsible for:
+## Enforcement
 
-- Explaining and enforcing this Code of Conduct
-- Taking appropriate action in response to any reports of misconduct
-- Maintaining fairness, confidentiality, and transparency
-- Reviewing reports swiftly and sensitively
-- Removing or blocking individuals who violate community guidelines
+Maintainers may edit or remove content, close issues or pull requests, and restrict participation when behaviour breaks this policy. Consequences follow a simple ladder:
 
-They also hold the right to remove inappropriate content such as:
-❌ Commits, comments, issues, PRs, or discussions that violate this Code.
+| Level | When it applies | What happens |
+| --- | --- | --- |
+| Correction | Minor or unintentional misstep | A private note asking for a change or apology. |
+| Warning | A clear violation or repeated small issues | A formal warning and possible temporary pause. |
+| Temporary ban | Serious or repeated harmful behaviour | Time away from community spaces. |
+| Permanent ban | Severe abuse, harassment or repeated violations | Removal from all project spaces. |
 
----
+Maintainers act in good faith and document significant decisions. Everyone is expected to cooperate with reasonable moderation requests.
 
-## 🌍 Scope of Applicability
+## A note on tone
 
-This Code of Conduct applies to all:
-
-- Project spaces (repository, Discord, forums, live events)
-- Contribution areas (code, issues, docs, UI/UX)
-- Official channels (social media, GitHub, communication tools)
-
-This also includes interactions when a person represents the community in public (e.g., speaking at events or contributing on behalf of DevElevate).
-
----
-
-## 📣 Reporting Violations
-
-If you experience or witness unacceptable behavior, please report it immediately to:
-
-📧 **Abhisek Panda**
-📬 Email: **[aungpyaesone.ucsm@gmail.com](mailto:aungpyaesone.ucsm@gmail.com)**
-All complaints will be handled with **confidentiality**, **sincerity**, and **swift resolution**.
-
----
-
-## 📏 Enforcement Guidelines
-
-Maintainers will use the following **Community Impact Guidelines** to determine consequences:
-
-### ⚠️ 1. Correction
-
-**Impact:** Minor misconduct or unintentional offense
-**Consequence:** Private reminder or warning. You may be asked to make a public apology or edit/remove specific content.
-
----
-
-### ⚠️ 2. Warning
-
-**Impact:** A clear violation or series of small issues
-**Consequence:** A formal warning and potential **temporary suspension** from community interaction. Repeated violation may lead to stricter actions.
-
----
-
-### ⛔ 3. Temporary Ban
-
-**Impact:** Serious behavior violating the Code
-**Consequence:** Removal from all community spaces for a defined time. Contact with members or maintainers is prohibited during this ban.
-
----
-
-### 🚫 4. Permanent Ban
-
-**Impact:** Repeat violations, aggressive behavior, discrimination, or harassment
-**Consequence:** **Permanent expulsion** from all project activities and community channels.
-
----
-
-## 🧾 Final Note
-
-We, the **DevElevate** team, deeply value every contributor and user. This Code of Conduct exists to protect you, ensure a positive experience, and allow everyone to thrive. Let's build something amazing — together, with respect. ❤️
+You do not need to be perfect. You do need to be respectful, curious and willing to adjust. That is how we build something useful together.

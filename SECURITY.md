@@ -1,6 +1,25 @@
+<div align="center">
+
 # Security Policy
 
-Thanks for helping keep DevElevate safe.
+[![Response](https://img.shields.io/badge/Response-private%20disclosure-22C55E?style=for-the-badge)](mailto:aungpyaesone.ucsm@gmail.com)
+[![Auth](https://img.shields.io/badge/Auth-bcrypt%20%2B%20DB%20sessions-6366F1?style=for-the-badge)](README.md)
+[![Data](https://img.shields.io/badge/Data-prepared%20SQLite-003B57?logo=sqlite&logoColor=white&style=for-the-badge)](README.md)
+
+**Found something? Report it privately. We'll fix it together.**
+
+</div>
+
+---
+
+## At a glance
+
+| Topic | Policy |
+| --- | --- |
+| Supported branch | `main` |
+| Report channel | Private email only |
+| Response target | Acknowledgement within a few days |
+| Out of scope | Documented demo credentials used locally |
 
 ## Supported versions
 
