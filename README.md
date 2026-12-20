@@ -7,7 +7,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38BDF8?logo=tailwindcss&logoColor=white&style=for-the-badge)](https://tailwindcss.com)
 [![SQLite](https://img.shields.io/badge/SQLite-better--sqlite3-003B57?logo=sqlite&logoColor=white&style=for-the-badge)](https://www.sqlite.org)
 [![CI](https://img.shields.io/badge/CI-passing-22C55E?logo=githubactions&logoColor=white&style=for-the-badge)](.github/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge)](LICENSE)
+[![License: CC0 1.0](https://img.shields.io/badge/License-CC0%201.0-22C55E?style=for-the-badge)](LICENSE)
 
 **One Next.js app. One SQLite file. Zero infrastructure drama.**
 
@@ -251,4 +251,6 @@ git push origin main
 
 ## License
 
-Released under the [MIT License](LICENSE). See also [SECURITY.md](SECURITY.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Dedicated to the public domain under [CC0 1.0 Universal](LICENSE). Use it for personal or commercial projects, modify it and share it without attribution. No warranty is provided.
+
+See also [SECURITY.md](SECURITY.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).

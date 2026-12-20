@@ -1,10 +1,30 @@
+<div align="center">
+
 # Code of Conduct
 
-DevElevate is a welcoming project for learners and builders at every stage. We want participation to be respectful, practical and free from harassment.
+[![Community](https://img.shields.io/badge/Community-welcome-22C55E?style=for-the-badge)](README.md)
+[![Scope](https://img.shields.io/badge/Scope-all%20spaces-6366F1?style=for-the-badge)](#scope)
+[![Reports](https://img.shields.io/badge/Reports-private-0EA5E9?style=for-the-badge)](mailto:mgaungpyaesone98@gmail.com)
+
+**Respectful, practical and harassment-free — for everyone.**
+
+</div>
+
+---
+
+## Quick reference
+
+| Topic | Summary |
+| --- | --- |
+| Who is welcome | Learners and builders at every stage and background. |
+| Expected | Empathy, constructive feedback and shared ownership. |
+| Not welcome | Harassment, attacks, doxxing and sustained disruption. |
+| Reporting | Private email to `mgaungpyaesone98@gmail.com`. |
+| Enforcement | Correction → warning → temporary ban → permanent ban. |
 
 ## Our commitment
 
-We support an inclusive community regardless of age, background, disability, ethnicity, gender identity, experience, education, nationality, appearance, religion or technical level.
+DevElevate is an inclusive project. We welcome participation regardless of age, background, disability, ethnicity, gender identity, experience, education, nationality, appearance, religion or technical level.
 
 We expect everyone to:
 
@@ -14,11 +34,11 @@ We expect everyone to:
 - Own mistakes and fix them quickly.
 - Put the health of the community ahead of personal credit.
 
-## Unacceptable behaviour
+## Unacceptable behavior
 
 The following are not welcome in project spaces or official channels:
 
-- Sexualised language or imagery.
+- Sexualized language or imagery.
 - Trolling, insults, or personal and political attacks.
 - Harassment in public or private.
 - Sharing someone else's private information without permission.
@@ -35,13 +55,13 @@ Report problems privately to [mgaungpyaesone98@gmail.com](mailto:mgaungpyaesone9
 
 ## Enforcement
 
-Maintainers may edit or remove content, close issues or pull requests, and restrict participation when behaviour breaks this policy. Consequences follow a simple ladder:
+Maintainers may edit or remove content, close issues or pull requests, and restrict participation when behavior breaks this policy. Consequences follow a simple ladder:
 
 | Level | When it applies | What happens |
 | --- | --- | --- |
 | Correction | Minor or unintentional misstep | A private note asking for a change or apology. |
 | Warning | A clear violation or repeated small issues | A formal warning and possible temporary pause. |
-| Temporary ban | Serious or repeated harmful behaviour | Time away from community spaces. |
+| Temporary ban | Serious or repeated harmful behavior | Time away from community spaces. |
 | Permanent ban | Severe abuse, harassment or repeated violations | Removal from all project spaces. |
 
 Maintainers act in good faith and document significant decisions. Everyone is expected to cooperate with reasonable moderation requests.

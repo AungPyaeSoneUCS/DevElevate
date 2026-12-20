@@ -3,6 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "description": "DevElevate - a focused, SQLite-powered learning and career platform built with Next.js",
+  "license": "CC0-1.0",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
