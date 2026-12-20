@@ -1,9 +1,10 @@
 import type Database from "better-sqlite3";
-import { hashSync } from "bcryptjs";
+import { compareSync, hashSync } from "bcryptjs";
 import type { RoadmapStage } from "./types";
 
 const adminUsername = process.env.ADMIN_USERNAME || "AungPyaeSoneUCS";
-const adminPassword = process.env.ADMIN_PASSWORD || "Admin@12345";
+const configuredAdminPassword = process.env.ADMIN_PASSWORD;
+const adminPassword = configuredAdminPassword || "Admin@12345";
 const adminEmail = process.env.ADMIN_EMAIL || "admin@develevate.local";
 
 const notes = [
@@ -505,9 +506,23 @@ export function seedDatabase(db: Database.Database) {
         "Lifelong learner exploring the stack.",
       );
     } else {
+      const existingAdmin = db
+        .prepare("SELECT password_hash FROM users WHERE username = ?")
+        .get(adminUsername) as { password_hash: string } | undefined;
+
+      // Preserve a password changed in Settings. Only an explicit ADMIN_PASSWORD
+      // env override updates an existing admin password on startup.
+      const passwordNeedsSync =
+        Boolean(configuredAdminPassword) &&
+        Boolean(existingAdmin) &&
+        !compareSync(adminPassword, existingAdmin!.password_hash);
+      const storedPasswordHash = passwordNeedsSync
+        ? passwordHash
+        : (existingAdmin?.password_hash ?? passwordHash);
+
       db.prepare(
         "INSERT INTO users (username, email, password_hash, role, bio) VALUES (?, ?, ?, 'admin', ?) ON CONFLICT(username) DO UPDATE SET role = 'admin', password_hash = excluded.password_hash",
-      ).run(adminUsername, adminEmail, passwordHash, "Creator and maintainer of DevElevate.");
+      ).run(adminUsername, adminEmail, storedPasswordHash, "Creator and maintainer of DevElevate.");
     }
 
     if ((db.prepare("SELECT COUNT(*) AS count FROM notes").get() as { count: number }).count === 0) {
