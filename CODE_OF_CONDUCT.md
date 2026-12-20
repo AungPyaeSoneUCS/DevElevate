@@ -31,7 +31,7 @@ This policy applies to the repository, issues, pull requests, discussions, offic
 
 ## Reporting
 
-Report problems privately to [aungpyaesone.ucsm@gmail.com](mailto:aungpyaesone.ucsm@gmail.com). Include what happened, where it happened and any relevant context. Reports are handled confidentially and reviewed promptly.
+Report problems privately to [mgaungpyaesone98@gmail.com](mailto:mgaungpyaesone98@gmail.com). Include what happened, where it happened and any relevant context. Reports are handled confidentially and reviewed promptly.
 
 ## Enforcement
 

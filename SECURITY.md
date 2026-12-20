@@ -2,7 +2,7 @@
 
 # Security Policy
 
-[![Response](https://img.shields.io/badge/Response-private%20disclosure-22C55E?style=for-the-badge)](mailto:aungpyaesone.ucsm@gmail.com)
+[![Response](https://img.shields.io/badge/Response-private%20disclosure-22C55E?style=for-the-badge)](mailto:mgaungpyaesone98@gmail.com)
 [![Auth](https://img.shields.io/badge/Auth-bcrypt%20%2B%20DB%20sessions-6366F1?style=for-the-badge)](README.md)
 [![Data](https://img.shields.io/badge/Data-prepared%20SQLite-003B57?logo=sqlite&logoColor=white&style=for-the-badge)](README.md)
 
@@ -29,7 +29,7 @@
 
 ## Reporting a vulnerability
 
-Please **do not** open a public issue for a security problem. Email the maintainer privately at `aungpyaesone.ucsm@gmail.com` with:
+Please **do not** open a public issue for a security problem. Email the maintainer privately at `mgaungpyaesone98@gmail.com` with:
 
 - a clear description of the issue,
 - steps to reproduce it,
