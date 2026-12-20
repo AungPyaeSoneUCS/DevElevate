@@ -13,9 +13,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  // Browser extensions (for example CRX Launcher) can inject attributes onto
+  // <html> or <body> before React hydrates. Suppress only those one-level
+  // attribute warnings; child elements are still checked normally.
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
